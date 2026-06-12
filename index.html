@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agro Forte e Sustentável</title>
+    
+    <style>
+        /* ==========================================================================
+           PALETA DE CORES E ESTILOS CSS
+           ========================================================================== */
+        :root {
+            --purple-main: #5A2D82;       /* Roxo Principal */
+            --purple-dark: #3D1E5A;       /* Roxo Escuro */
+            --green-accent: #2ECC71;      /* Verde Sustentável */
+            --text-dark: #2C3E50;         /* Texto Principal */
+            --bg-light: #F9F6FC;          /* Fundo Claro com toque roxo */
+            --white: #FFFFFF;
+            --font-base: 1.125rem;        /* 18px - Garante fontes grandes e legíveis */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            font-size: var(--font-base);
+            line-height: 1.6;
+        }
+
+        /* PARTE 1: MENU DE NAVEGAÇÃO */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 5%;
+            background-color: var(--purple-main);
+            color: var(--white);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: var(--green-accent);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-item {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.2rem;
+            transition: color 0.3s;
+        }
+
+        .nav-item:hover {
+            color: var(--green-accent);
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--white);
+            font-size: 2rem;
+            cursor: pointer;
+        }
+
+        /* PARTE 2: DESTAQUE (HERO SECTION) */
+        .hero-section {
+            background: linear-gradient(rgba(90, 45, 130, 0.8), rgba(61, 30, 90, 0.9)), url('https://picsum.photos') no-repeat center center/cover;
+            height: 70vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white);
+            padding: 0 2rem;
+        }
+
+        .hero-content h1 {
+            font-size: 2.8rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .hero-content p {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto 2rem auto;
+        }
+
+        .btn-principal {
+            background-color: var(--green-accent);
+            color: var(--white);
+            border: none;
+            padding: 1rem 2.5rem;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: transform 0.2s, background-color 0.3s;
+        }
+
+        .btn-principal:hover {
+            background-color: #27AE60;
+            transform: scale(1.05);
+        }
+
+        /* PARTE 3: SERVIÇOS (CARDS DE PLANOS) */
+        .services-section {
+            padding: 5rem 5%;
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            color: var(--purple-dark);
+            margin-bottom: 3rem;
+        }
+
+        .services-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            align-items: stretch;
+        }
+
+        .card-plano {
+            background-color: var(--white);
+            border: 2px solid #E1D5ED;
+            border-radius: 15px;
+            padding: 2.5rem 1.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+        }
+
+        .card-plano:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(90, 45, 130, 0.15);
+        }
+
+        .destaque-plano {
+            border-color: var(--purple-main);
+            background-color: #F6EFFC;
+        }
+
+        .badge {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--purple-main);
+            color: var(--white);
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+
+        .card-plano h3 {
+            font-size: 1.5rem;
+            color: var(--purple-main);
+            margin-bottom: 1rem;
+        }
+
+        .preco {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: var(--text-dark);
+            margin-bottom: 1.5rem;
+        }
+
+        .card-plano ul {
+            list-style: none;
+            margin-bottom: 2rem;
+            text-align: left;
+        }
+
+        .card-plano li {
+            margin-bottom: 0.8rem;
+            font-size: 1.1rem;
+        }
+
+        .card-plano li::before {
+            content: "✓ ";
+            color: var(--green-accent);
+            font-weight: bold;
+        }
+
+        .btn-card {
+            background-color: var(--purple-main);
+            color: var(--white);
+            border: none;
+            padding: 0.8rem 1.5rem;
+            font-size: 1.1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            transition: background-color 0.3s;
+        }
+
+        .btn-card:hover {
+            background-color: var(--purple-dark);
+        }
+
+        /* PARTE 4: CONTATO E FOOTER */
+        .footer-section {
+            background-color: var(--purple-dark);
+            color: var(--white);
+            padding: 4rem 5% 1rem 5%;
+        }
+
+        .footer-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-info h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-info p {
+            font-size: 1.1rem;
+        }
+
+        .footer-links h4 {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+        }
+
+        .social-link {
+            display: block;
+            color: var(--white);
+            text-decoration: none;
+            margin-bottom: 0.8rem;
+            font-size: 1.2rem;
+            transition: color 0.3s;
+        }
+
+        .social-link:hover {
+            color: var(--green-accent);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 1.5rem;
+            text-align: center;
+            font-size: 1rem;
+        }
+
+        /* CONFIGURAÇÕES DE RESPONSIVIDADE (MOBILE) */
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                width: 100%;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                background-color: var(--purple-main);
+                padding: 1.5rem;
+                box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+                gap: 1rem;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .hero-section {
+                height: auto;
+                padding: 4rem 1.5rem;
+            }
+
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+
+            .hero-content p {
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- PARTE 1: MENU DE NAVEGAÇÃO -->
+    <header class="navbar">
+        <div class="logo">Agro<span>Sustentável</span></div>
+        <button class="menu-toggle" id="menuToggle" aria-label="Abrir Menu">☰</button>
+        <nav class="nav-links" id="navLinks">
+            <a href="#inicio" class="nav-item">Início</a>
+            <a href="#servicos" class="nav-item">Planos</a>
+            <a href="#contato" class="nav-item">Contato</a>
+        </nav>
+    </header>
+
+    <!-- PARTE 2: DESTAQUE (HERO SECTION) -->
+    <section id="inicio" class="hero-section">
+        <div class="hero-content">
+            <h1>Tecnologia Roxa no Campo, <br>Futuro Verde na Terra</h1>
+            <p>Unimos a força do agronegócio moderno com práticas ecológicas para multiplicar sua produtividade com respeito ao meio ambiente.</p>
+            <button class="btn-principal" id="btnSaberMais">Conhecer Soluções</button>
+        </div>
+    </section>
+
+    <!-- PARTE 3: SERVIÇOS (4 CARDS DE PLANOS) -->
+    <section id="servicos" class="services-section">
+        <h2 class="section-title">Nossos Planos de Serviço</h2>
+        <div class="services-container">
+            
+            <!-- Card 1 -->
+            <div class="card-plano" data-plano="Agro Bronze">
+                <h3>Plano Bronze</h3>
+                <p class="preco">Consulte-nos</p>
+                <ul>
+                    <li>Análise básica de solo</li>
+                    <li>Suporte via WhatsApp</li>
+                    <li>1 Relatório mensal</li>
+                </ul>
+                <button class="btn-card">Contratar</button>
+            </div>
+
